@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | AI Home Maintenance</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <div class="navbar">
+    <a href="admin.html" class="active">
+      <i class="fas fa-tachometer-alt"></i> Dashboard
+    </a>
+    <a href="#" onclick="alert('Users management feature coming soon!')">
+      <i class="fas fa-users"></i> Users
+    </a>
+    <a href="#" onclick="alert('System settings feature coming soon!')">
+      <i class="fas fa-cog"></i> System
+    </a>
+    <a href="#" onclick="alert('Analytics feature coming soon!')">
+      <i class="fas fa-chart-bar"></i> Analytics
+    </a>
+    <a href="index.html" style="background: rgba(239, 68, 68, 0.2); color: white;">
+      <i class="fas fa-sign-out-alt"></i> Logout
+    </a>
+  </div>
+
+  <!-- Page Title -->
+  <h2 class="page-title">
+    <i class="fas fa-shield-alt"></i> Admin Dashboard
+  </h2>
+
+  <!-- System Overview -->
+  <div class="dashboard">
+    <div class="grid">
+      <div class="box">
+        <div style="font-size: 3rem; margin-bottom: 1rem;">👥</div>
+        <div class="stats-number">1,247</div>
+        <div class="stats-label">Total Homeowners</div>
+        <div style="margin-top: 1rem;">
+          <span class="badge badge-success">+12% this month</span>
+        </div>
+      </div>
+
+      <div class="box">
+        <div style="font-size: 3rem; margin-bottom: 1rem;">🔧</div>
+        <div class="stats-number">89</div>
+        <div class="stats-label">Active Technicians</div>
+        <div style="margin-top: 1rem;">
+          <span class="badge badge-info">+5 new</span>
+        </div>
+      </div>
+
+      <div class="box">
+        <div style="font-size: 3rem; margin-bottom: 1rem;">📊</div>
+        <div class="stats-number">94.5%</div>
+        <div class="stats-label">AI Prediction Accuracy</div>
+        <div style="margin-top: 1rem;">
+          <span class="badge badge-success">Excellent</span>
+        </div>
+      </div>
+
+      <div class="box">
+        <div style="font-size: 3rem; margin-bottom: 1rem;">💰</div>
+        <div class="stats-number">$45,890</div>
+        <div class="stats-label">Revenue This Month</div>
+        <div style="margin-top: 1rem;">
+          <span class="badge badge-success">+23%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- User Management -->
+    <div style="margin-top: 3rem;">
+      <h3 style="color: white; font-size: 1.5rem; margin-bottom: 1.5rem; text-align: center;">
+        <i class="fas fa-users-cog"></i> User Management
+      </h3>
+      <div class="grid">
+        <!-- Homeowners Section -->
+        <div class="box" style="text-align: left;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <strong style="color: #8b5cf6; font-size: 1.2rem;">
+              <i class="fas fa-home"></i> Homeowners
+            </strong>
+            <span class="badge badge-info">1,247</span>
+          </div>
+
+          <div style="background: rgba(139, 92, 246, 0.1); padding: 1rem; border-radius: 0.75rem; margin: 1rem 0;">
+            <p style="margin: 0.3rem 0; color: #374151; font-size: 0.9rem;">
+              <strong>Active Users:</strong> 1,189 (95.3%)
+            </p>
+            <p style="margin: 0.3rem 0; color: #374151; font-size: 0.9rem;">
+              <strong>New This Month:</strong> 147
+            </p>
+            <p style="margin: 0.3rem 0; color: #374151; font-size: 0.9rem;">
+              <strong>Total Appliances:</strong> 4,523
+            </p>
+            <p style="margin: 0.3rem 0; color: #374151; font-size: 0.9rem;">
+              <strong>Avg. Appliances/User:</strong> 3.6
+            </p>
+          </div>
+
+          <button class="btn-primary" style="font-size: 0.85rem; padding: 0.6rem 1rem; width: 100%;"
+            onclick="alert('Manage homeowners feature coming soon!')">
+            <i class="fas fa-edit"></i> Manage Homeowners
+          </button>
+        </div>
+
+        <!-- Technicians Section -->
+        <div class="box" style="text-align: left;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <strong style="color: #3b82f6; font-size: 1.2rem;">
+              <i class="fas fa-tools"></i> Technicians
+            </strong>
+            <span class="badge badge-success">89</span>
+          </div>
+
+          <div style="background: rgba(59, 130, 246, 0.1); padding: 1rem; border-radius: 0.75rem; margin: 1rem 0;">
+            <p style="margin: 0.3rem 0; color: #374151; font-size: 0.9rem;">
+              <strong>Active Technicians:</strong> 84 (94.4%)
+            </p>
+            <p style="margin: 0.3rem 0; color: #374151; font-size: 0.9rem;">
+              <strong>New This Month:</strong> 5
+            </p>
+            <p style="margin: 0.3rem 0; color: #374151; font-size: 0.9rem;">
+              <strong>Avg. Rating:</strong> 4.7/5.0 ⭐
+            </p>
+            <p style="margin: 0.3rem 0; color: #374151; font-size: 0.9rem;">
+              <strong>Jobs Completed:</strong> 2,341 this month
+            </p>
+          </div>
+
+          <button class="btn-secondary" style="font-size: 0.85rem; padding: 0.6rem 1rem; width: 100%;"
+            onclick="alert('Manage technicians feature coming soon!')">
+            <i class="fas fa-edit"></i> Manage Technicians
+          </button>
+        </div>
+
+        <!-- System Health -->
+        <div class="box" style="text-align: left;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <strong style="color: #10b981; font-size: 1.2rem;">
+              <i class="fas fa-heartbeat"></i> System Health
+            </strong>
+            <span class="badge badge-success">Healthy</span>
+          </div>
+
+          <div style="background: rgba(16, 185, 129, 0.1); padding: 1rem; border-radius: 0.75rem; margin: 1rem 0;">
+            <p style="margin: 0.3rem 0; color: #374151; font-size: 0.9rem;">
+              <strong>Server Uptime:</strong> 99.98%
+            </p>
+            <p style="margin: 0.3rem 0; color: #374151; font-size: 0.9rem;">
+              <strong>API Response Time:</strong> 45ms
+            </p>
+            <p style="margin: 0.3rem 0; color: #374151; font-size: 0.9rem;">
+              <strong>Database Status:</strong> Optimal
+            </p>
+            <p style="margin: 0.3rem 0; color: #374151; font-size: 0.9rem;">
+              <strong>AI Model Status:</strong> Running
+            </p>
+          </div>
+
+          <button class="btn-success" style="font-size: 0.85rem; padding: 0.6rem 1rem; width: 100%;"
+            onclick="alert('System settings feature coming soon!')">
+            <i class="fas fa-cog"></i> System Settings
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Analytics -->
+    <div style="margin-top: 3rem;">
+      <h3 style="color: white; font-size: 1.5rem; margin-bottom: 1.5rem; text-align: center;">
+        <i class="fas fa-brain"></i> AI Performance Analytics
+      </h3>
+      <div class="grid">
+        <div class="box">
+          <div style="font-size: 2.5rem; margin-bottom: 1rem;">🎯</div>
+          <div class="stats-number">94.5%</div>
+          <div class="stats-label">Prediction Accuracy</div>
+          <p style="color: #6b7280; font-size: 0.85rem; margin-top: 0.5rem;">
+            Based on 5,234 predictions
+          </p>
+        </div>
+
+        <div class="box">
+          <div style="font-size: 2.5rem; margin-bottom: 1rem;">⚡</div>
+          <div class="stats-number">87%</div>
+          <div class="stats-label">Early Detection Rate</div>
+          <p style="color: #6b7280; font-size: 0.85rem; margin-top: 0.5rem;">
+            Issues caught before failure
+          </p>
+        </div>
+
+        <div class="box">
+          <div style="font-size: 2.5rem; margin-bottom: 1rem;">💡</div>
+          <div class="stats-number">3,421</div>
+          <div class="stats-label">AI Recommendations</div>
+          <p style="color: #6b7280; font-size: 0.85rem; margin-top: 0.5rem;">
+            Generated this month
+          </p>
+        </div>
+
+        <div class="box">
+          <div style="font-size: 2.5rem; margin-bottom: 1rem;">💾</div>
+          <div class="stats-number">$127K</div>
+          <div class="stats-label">Cost Savings</div>
+          <p style="color: #6b7280; font-size: 0.85rem; margin-top: 0.5rem;">
+            From preventive maintenance
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Activity Log -->
+    <div style="margin-top: 3rem;">
+      <h3 style="color: white; font-size: 1.5rem; margin-bottom: 1.5rem; text-align: center;">
+        <i class="fas fa-history"></i> Recent System Activity
+      </h3>
+      <div class="box" style="text-align: left;">
+        <div style="max-height: 400px; overflow-y: auto;">
+          <div style="padding: 1rem; border-bottom: 1px solid rgba(139, 92, 246, 0.2);">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <strong style="color: #10b981;">New User Registration</strong>
+                <p style="margin: 0.3rem 0 0 0; color: #6b7280; font-size: 0.85rem;">
+                  John Smith registered as Homeowner
+                </p>
+              </div>
+              <span style="color: #9ca3af; font-size: 0.8rem;">2 min ago</span>
+            </div>
+          </div>
+
+          <div style="padding: 1rem; border-bottom: 1px solid rgba(139, 92, 246, 0.2);">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <strong style="color: #3b82f6;">Job Completed</strong>
+                <p style="margin: 0.3rem 0 0 0; color: #6b7280; font-size: 0.85rem;">
+                  Technician Sarah completed refrigerator maintenance
+                </p>
+              </div>
+              <span style="color: #9ca3af; font-size: 0.8rem;">15 min ago</span>
+            </div>
+          </div>
+
+          <div style="padding: 1rem; border-bottom: 1px solid rgba(139, 92, 246, 0.2);">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <strong style="color: #8b5cf6;">AI Prediction Generated</strong>
+                <p style="margin: 0.3rem 0 0 0; color: #6b7280; font-size: 0.85rem;">
+                  Washing machine maintenance recommended for user #1234
+                </p>
+              </div>
+              <span style="color: #9ca3af; font-size: 0.8rem;">1 hour ago</span>
+            </div>
+          </div>
+
+          <div style="padding: 1rem; border-bottom: 1px solid rgba(139, 92, 246, 0.2);">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <strong style="color: #f59e0b;">Payment Processed</strong>
+                <p style="margin: 0.3rem 0 0 0; color: #6b7280; font-size: 0.85rem;">
+                  Payment of $95 processed for job #5678
+                </p>
+              </div>
+              <span style="color: #9ca3af; font-size: 0.8rem;">2 hours ago</span>
+            </div>
+          </div>
+
+          <div style="padding: 1rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <strong style="color: #ec4899;">System Update</strong>
+                <p style="margin: 0.3rem 0 0 0; color: #6b7280; font-size: 0.85rem;">
+                  AI model updated to version 2.4.1
+                </p>
+              </div>
+              <span style="color: #9ca3af; font-size: 0.8rem;">5 hours ago</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div style="text-align: center; margin-top: 3rem;">
+      <h3 style="color: white; font-size: 1.5rem; margin-bottom: 1.5rem;">
+        <i class="fas fa-bolt"></i> Admin Actions
+      </h3>
+      <button class="add-btn" onclick="alert('Export data feature coming soon!')">
+        <i class="fas fa-download"></i> Export Data
+      </button>
+      <button class="add-btn" onclick="alert('Generate report feature coming soon!')">
+        <i class="fas fa-file-alt"></i> Generate Report
+      </button>
+      <button class="add-btn" onclick="alert('Backup system feature coming soon!')">
+        <i class="fas fa-database"></i> Backup System
+      </button>
+      <button class="add-btn" onclick="alert('AI model training feature coming soon!')">
+        <i class="fas fa-brain"></i> Train AI Model
+      </button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,18 +1,4 @@
 {
-    "buildCommand": null,
-    "outputDirectory": "Frontend",
-    "installCommand": null,
-    "devCommand": null,
     "cleanUrls": true,
-    "trailingSlash": false,
-    "routes": [
-        {
-            "src": "/",
-            "dest": "/Frontend/index.html"
-        },
-        {
-            "src": "/(.*)",
-            "dest": "/Frontend/$1"
-        }
-    ]
+    "trailingSlash": false
 }
