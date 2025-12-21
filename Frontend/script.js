@@ -1,4 +1,36 @@
-// ==================== LOGIN FUNCTIONALITY ====================
+// ==================== LOCALSTORAGE AUTHENTICATION ====================
+
+// Initialize demo users in localStorage
+function initializeDemoUsers() {
+  if (!localStorage.getItem('users')) {
+    const demoUsers = [
+      {
+        id: 1,
+        email: 'homeowner@demo.com',
+        password: 'homeowner123',
+        role: 'Homeowner',
+        name: 'John Homeowner'
+      },
+      {
+        id: 2,
+        email: 'technician@demo.com',
+        password: 'technician123',
+        role: 'Technician',
+        name: 'Sarah Technician'
+      },
+      {
+        id: 3,
+        email: 'admin@demo.com',
+        password: 'admin123',
+        role: 'Admin',
+        name: 'Admin User'
+      }
+    ];
+    localStorage.setItem('users', JSON.stringify(demoUsers));
+  }
+}
+
+// Login functionality with localStorage validation
 function login() {
   const email = document.getElementById('email')?.value || document.querySelector('input[type="email"]')?.value;
   const password = document.getElementById('password')?.value || document.querySelector('input[type="password"]')?.value;
@@ -17,31 +49,94 @@ function login() {
     return;
   }
 
+  // Get users from localStorage
+  const users = JSON.parse(localStorage.getItem('users') || '[]');
+
+  // Clean role value
+  const cleanRole = role.replace(/^[^\s]+\s/, ''); // Remove emoji prefix
+
+  // Find matching user
+  const user = users.find(u =>
+    u.email === email &&
+    u.password === password &&
+    u.role === cleanRole
+  );
+
+  if (!user) {
+    showNotification("Invalid credentials or role mismatch", "error");
+    return;
+  }
+
   // Show loading
   showNotification("Logging in...", "info");
 
-  // Simulate API call with timeout
+  // Store session
+  localStorage.setItem('currentUser', JSON.stringify(user));
+  localStorage.setItem('isLoggedIn', 'true');
+
+  // Navigate based on role
   setTimeout(() => {
-    // Frontend-only navigation based on role
-    if (role === "Homeowner" || role === "🏠 Homeowner") {
-      showNotification("Welcome, Homeowner!", "success");
-      setTimeout(() => {
+    showNotification(`Welcome, ${user.name}!`, "success");
+
+    setTimeout(() => {
+      if (user.role === "Homeowner") {
         window.location.href = "dashboard.html";
-      }, 500);
-    } 
-    else if (role === "Technician" || role === "🔧 Technician") {
-      showNotification("Welcome, Technician!", "success");
-      setTimeout(() => {
+      }
+      else if (user.role === "Technician") {
         window.location.href = "technician.html";
-      }, 500);
-    } 
-    else if (role === "Admin" || role === "⚙️ Admin") {
-      showNotification("Welcome, Admin!", "success");
-      setTimeout(() => {
+      }
+      else if (user.role === "Admin") {
         window.location.href = "admin.html";
-      }, 500);
-    }
+      }
+    }, 500);
   }, 800);
+}
+
+// Logout functionality
+function logout() {
+  localStorage.removeItem('currentUser');
+  localStorage.removeItem('isLoggedIn');
+  showNotification("Logged out successfully", "success");
+  setTimeout(() => {
+    window.location.href = "index.html";
+  }, 1000);
+}
+
+// Check if user is logged in
+function checkAuth() {
+  const isLoggedIn = localStorage.getItem('isLoggedIn');
+  const currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+
+  // If on login page and already logged in, redirect to dashboard
+  if (window.location.pathname.includes('index.html') && isLoggedIn) {
+    if (currentUser) {
+      if (currentUser.role === 'Homeowner') {
+        window.location.href = 'dashboard.html';
+      } else if (currentUser.role === 'Technician') {
+        window.location.href = 'technician.html';
+      } else if (currentUser.role === 'Admin') {
+        window.location.href = 'admin.html';
+      }
+    }
+  }
+
+  // If on protected page and not logged in, redirect to login
+  const protectedPages = ['dashboard.html', 'technician.html', 'admin.html', 'scheduler.html', 'appliances.html'];
+  const currentPage = window.location.pathname.split('/').pop();
+
+  if (protectedPages.includes(currentPage) && !isLoggedIn) {
+    showNotification("Please log in to access this page", "warning");
+    setTimeout(() => {
+      window.location.href = 'index.html';
+    }, 1500);
+  }
+
+  return currentUser;
+}
+
+// Get current user info
+function getCurrentUser() {
+  return JSON.parse(localStorage.getItem('currentUser') || 'null');
 }
 
 // ==================== NOTIFICATION SYSTEM ====================
@@ -55,11 +150,11 @@ function showNotification(message, type = "info") {
   // Create notification element
   const notification = document.createElement('div');
   notification.className = 'notification-toast';
-  
+
   // Set color based on type
   let bgColor = 'linear-gradient(135deg, #3b82f6, #2563eb)'; // info - blue
   let icon = '💡';
-  
+
   if (type === 'success') {
     bgColor = 'linear-gradient(135deg, #10b981, #059669)'; // green
     icon = '✅';
@@ -70,7 +165,7 @@ function showNotification(message, type = "info") {
     bgColor = 'linear-gradient(135deg, #f59e0b, #d97706)'; // orange
     icon = '⚠️';
   }
-  
+
   notification.style.cssText = `
     position: fixed;
     top: 20px;
@@ -88,14 +183,14 @@ function showNotification(message, type = "info") {
     gap: 0.75rem;
     max-width: 400px;
   `;
-  
+
   notification.innerHTML = `
     <span style="font-size: 1.5rem;">${icon}</span>
     <span>${message}</span>
   `;
-  
+
   document.body.appendChild(notification);
-  
+
   // Auto remove after 3 seconds
   setTimeout(() => {
     notification.style.animation = 'slideOutRight 0.3s ease';
@@ -156,7 +251,7 @@ function scheduleMaintenanceTask() {
 
   // Show success message
   showNotification("Maintenance scheduled successfully! 🎉", "success");
-  
+
   // Reset form after short delay
   setTimeout(() => {
     document.getElementById('schedulerForm')?.reset();
@@ -237,6 +332,17 @@ function animateCounter(element, target, duration = 2000) {
 
 // ==================== INITIALIZE ON PAGE LOAD ====================
 document.addEventListener('DOMContentLoaded', () => {
+  // Initialize demo users in localStorage
+  initializeDemoUsers();
+
+  // Check authentication
+  const currentUser = checkAuth();
+
+  // Display user info if logged in
+  if (currentUser) {
+    console.log('Logged in as:', currentUser.name, '(' + currentUser.role + ')');
+  }
+
   // Initialize scroll animations
   initScrollAnimations();
 
@@ -286,11 +392,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Add hover effects to cards
   document.querySelectorAll('.box, .card').forEach(element => {
-    element.addEventListener('mouseenter', function() {
+    element.addEventListener('mouseenter', function () {
       this.style.transform = 'translateY(-10px) scale(1.02)';
     });
-    
-    element.addEventListener('mouseleave', function() {
+
+    element.addEventListener('mouseleave', function () {
       this.style.transform = 'translateY(0) scale(1)';
     });
   });
