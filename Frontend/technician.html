@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Technician Dashboard | AI Home Maintenance</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <div class="navbar">
+    <a href="technician.html" class="active">
+      <i class="fas fa-home"></i> Dashboard
+    </a>
+    <a href="#" onclick="alert('Jobs feature coming soon!')">
+      <i class="fas fa-briefcase"></i> My Jobs
+    </a>
+    <a href="#" onclick="showNotifications()">
+      <i class="fas fa-bell"></i> Notifications
+    </a>
+    <a href="#" onclick="alert('Profile feature coming soon!')">
+      <i class="fas fa-user"></i> Profile
+    </a>
+    <a href="index.html" style="background: rgba(239, 68, 68, 0.2); color: white;">
+      <i class="fas fa-sign-out-alt"></i> Logout
+    </a>
+  </div>
+
+  <!-- Page Title -->
+  <h2 class="page-title">
+    <i class="fas fa-tools"></i> Technician Dashboard
+  </h2>
+
+  <!-- Stats Overview -->
+  <div class="dashboard">
+    <div class="grid">
+      <div class="box">
+        <div style="font-size: 3rem; margin-bottom: 1rem;">📋</div>
+        <div class="stats-number">3</div>
+        <div class="stats-label">Pending Jobs</div>
+        <div style="margin-top: 1rem;">
+          <span class="badge badge-warning">Action Required</span>
+        </div>
+      </div>
+
+      <div class="box">
+        <div style="font-size: 3rem; margin-bottom: 1rem;">⚙️</div>
+        <div class="stats-number">2</div>
+        <div class="stats-label">In Progress</div>
+        <div style="margin-top: 1rem;">
+          <span class="badge badge-info">Active</span>
+        </div>
+      </div>
+
+      <div class="box">
+        <div style="font-size: 3rem; margin-bottom: 1rem;">✅</div>
+        <div class="stats-number">47</div>
+        <div class="stats-label">Completed This Month</div>
+        <div style="margin-top: 1rem;">
+          <span class="badge badge-success">Great Job!</span>
+        </div>
+      </div>
+
+      <div class="box">
+        <div style="font-size: 3rem; margin-bottom: 1rem;">💰</div>
+        <div class="stats-number">$2,350</div>
+        <div class="stats-label">Earnings This Month</div>
+        <div style="margin-top: 1rem;">
+          <span class="badge badge-success">+15%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Job Board -->
+    <div style="margin-top: 3rem;">
+      <h3 style="color: white; font-size: 1.5rem; margin-bottom: 1.5rem; text-align: center;">
+        <i class="fas fa-clipboard-list"></i> Job Board
+      </h3>
+
+      <!-- Pending Jobs -->
+      <div style="margin-bottom: 2rem;">
+        <h4 style="color: white; font-size: 1.2rem; margin-bottom: 1rem; padding-left: 1rem;">
+          <i class="fas fa-hourglass-half"></i> Pending Jobs
+        </h4>
+        <div class="grid">
+          <div class="box" style="text-align: left;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+              <strong style="color: #3b82f6; font-size: 1.1rem;">🌀 Washing Machine</strong>
+              <span class="badge badge-danger">Urgent</span>
+            </div>
+
+            <div style="background: rgba(59, 130, 246, 0.1); padding: 1rem; border-radius: 0.75rem; margin: 1rem 0;">
+              <p style="margin: 0.3rem 0; color: #374151; font-size: 0.9rem;">
+                <strong>Customer:</strong> Jane Smith
+              </p>
+              <p style="margin: 0.3rem 0; color: #374151; font-size: 0.9rem;">
+                <strong>Location:</strong> 123 Main St, Apt 4B
+              </p>
+              <p style="margin: 0.3rem 0; color: #374151; font-size: 0.9rem;">
+                <strong>Scheduled:</strong> Dec 23, 2024 (Evening)
+              </p>
+              <p style="margin: 0.3rem 0; color: #374151; font-size: 0.9rem;">
+                <strong>Issue:</strong> Strange noise during spin cycle
+              </p>
+              <p style="margin: 0.3rem 0; color: #374151; font-size: 0.9rem;">
+                <strong>Payment:</strong> $75
+              </p>
+            </div>
+
+            <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+              <button class="btn-success" style="font-size: 0.85rem; padding: 0.6rem 1rem;"
+                onclick="acceptJob('washing-machine')">
+                <i class="fas fa-check"></i> Accept
+              </button>
+              <button class="btn-secondary" style="font-size: 0.85rem; padding: 0.6rem 1rem;"
+                onclick="alert('View details feature coming soon!')">
+                <i class="fas fa-info-circle"></i> Details
+              </button>
+            </div>
+          </div>
+
+          <div class="box" style="text-align: left;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+              <strong style="color: #10b981; font-size: 1.1rem;">❄️ Air Conditioner</strong>
+              <span class="badge badge-info">Scheduled</span>
+            </div>
+
+            <div style="background: rgba(16, 185, 129, 0.1); padding: 1rem; border-radius: 0.75rem; margin: 1rem 0;">
+              <p style="margin: 0.3rem 0; color: #374151; font-size: 0.9rem;">
+                <strong>Customer:</strong> Mike Johnson
+              </p>
+              <p style="margin: 0.3rem 0; color: #374151; font-size: 0.9rem;">
+                <strong>Location:</strong> 456 Oak Ave
+              </p>
+              <p style="margin: 0.3rem 0; color: #374151; font-size: 0.9rem;">
+                <strong>Scheduled:</strong> Dec 28, 2024 (Morning)
+              </p>
+              <p style="margin: 0.3rem 0; color: #374151; font-size: 0.9rem;">
+                <strong>Issue:</strong> Routine maintenance
+              </p>
+              <p style="margin: 0.3rem 0; color: #374151; font-size: 0.9rem;">
+                <strong>Payment:</strong> $90
+              </p>
+            </div>
+
+            <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+              <button class="btn-success" style="font-size: 0.85rem; padding: 0.6rem 1rem;" onclick="acceptJob('ac')">
+                <i class="fas fa-check"></i> Accept
+              </button>
+              <button class="btn-secondary" style="font-size: 0.85rem; padding: 0.6rem 1rem;"
+                onclick="alert('View details feature coming soon!')">
+                <i class="fas fa-info-circle"></i> Details
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- In Progress Jobs -->
+      <div style="margin-bottom: 2rem;">
+        <h4 style="color: white; font-size: 1.2rem; margin-bottom: 1rem; padding-left: 1rem;">
+          <i class="fas fa-cog fa-spin"></i> In Progress
+        </h4>
+        <div class="grid">
+          <div class="box" style="text-align: left;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+              <strong style="color: #8b5cf6; font-size: 1.1rem;">🔧 Refrigerator</strong>
+              <span class="badge badge-warning">In Progress</span>
+            </div>
+
+            <div style="background: rgba(139, 92, 246, 0.1); padding: 1rem; border-radius: 0.75rem; margin: 1rem 0;">
+              <p style="margin: 0.3rem 0; color: #374151; font-size: 0.9rem;">
+                <strong>Customer:</strong> Sarah Williams
+              </p>
+              <p style="margin: 0.3rem 0; color: #374151; font-size: 0.9rem;">
+                <strong>Started:</strong> Dec 21, 2024 - 9:30 AM
+              </p>
+              <p style="margin: 0.3rem 0; color: #374151; font-size: 0.9rem;">
+                <strong>Status:</strong> Diagnosing issue
+              </p>
+              <p style="margin: 0.3rem 0; color: #374151; font-size: 0.9rem;">
+                <strong>Payment:</strong> $85
+              </p>
+            </div>
+
+            <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+              <button class="btn-primary" style="font-size: 0.85rem; padding: 0.6rem 1rem;"
+                onclick="updateJobStatus('refrigerator')">
+                <i class="fas fa-edit"></i> Update Status
+              </button>
+              <button class="btn-success" style="font-size: 0.85rem; padding: 0.6rem 1rem;"
+                onclick="completeJob('refrigerator')">
+                <i class="fas fa-check-circle"></i> Complete
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Completed Jobs (Recent) -->
+      <div>
+        <h4 style="color: white; font-size: 1.2rem; margin-bottom: 1rem; padding-left: 1rem;">
+          <i class="fas fa-check-double"></i> Recently Completed
+        </h4>
+        <div class="grid">
+          <div class="box" style="text-align: left; opacity: 0.8;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+              <strong style="color: #10b981; font-size: 1.1rem;">💧 Water Heater</strong>
+              <span class="badge badge-success">Completed</span>
+            </div>
+
+            <p style="margin: 0.3rem 0; color: #374151; font-size: 0.9rem;">
+              <strong>Customer:</strong> Robert Brown
+            </p>
+            <p style="margin: 0.3rem 0; color: #374151; font-size: 0.9rem;">
+              <strong>Completed:</strong> Dec 20, 2024
+            </p>
+            <p style="margin: 0.3rem 0; color: #374151; font-size: 0.9rem;">
+              <strong>Payment:</strong> $95 ✓ Paid
+            </p>
+            <p style="margin: 0.5rem 0 0 0; color: #10b981; font-size: 0.85rem; font-weight: 600;">
+              ⭐ Customer Rating: 5.0/5.0
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div style="text-align: center; margin-top: 3rem;">
+      <h3 style="color: white; font-size: 1.5rem; margin-bottom: 1.5rem;">
+        <i class="fas fa-bolt"></i> Quick Actions
+      </h3>
+      <button class="add-btn" onclick="alert('View all jobs feature coming soon!')">
+        <i class="fas fa-list"></i> View All Jobs
+      </button>
+      <button class="add-btn" onclick="alert('Availability calendar feature coming soon!')">
+        <i class="fas fa-calendar"></i> Set Availability
+      </button>
+      <button class="add-btn" onclick="alert('Earnings report feature coming soon!')">
+        <i class="fas fa-chart-line"></i> Earnings Report
+      </button>
+      <button class="add-btn" onclick="alert('Support feature coming soon!')">
+        <i class="fas fa-headset"></i> Contact Support
+      </button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

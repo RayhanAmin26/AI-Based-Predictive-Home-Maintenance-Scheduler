@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Appliances | AI Home Maintenance</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <div class="navbar">
+    <a href="dashboard.html">
+      <i class="fas fa-home"></i> Dashboard
+    </a>
+    <a href="appliances.html" class="active">
+      <i class="fas fa-tv"></i> Appliances
+    </a>
+    <a href="scheduler.html">
+      <i class="fas fa-calendar-alt"></i> Scheduler
+    </a>
+    <a href="#" onclick="showNotifications()">
+      <i class="fas fa-bell"></i> Notifications
+    </a>
+    <a href="index.html" style="background: rgba(239, 68, 68, 0.2); color: white;">
+      <i class="fas fa-sign-out-alt"></i> Logout
+    </a>
+  </div>
+
+  <!-- Page Title -->
+  <h2 class="page-title">
+    <i class="fas fa-tv"></i> My Appliances
+  </h2>
+
+  <!-- Appliances Grid -->
+  <div class="dashboard">
+    <div class="grid">
+      <!-- Refrigerator -->
+      <div class="box" style="text-align: left;">
+        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+          <div>
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🔧</div>
+            <h3 style="color: #8b5cf6; font-size: 1.3rem; margin: 0;">Refrigerator</h3>
+          </div>
+          <span class="badge badge-success">Healthy</span>
+        </div>
+
+        <div style="background: rgba(139, 92, 246, 0.1); padding: 1rem; border-radius: 0.75rem; margin: 1rem 0;">
+          <p style="margin: 0.3rem 0; color: #374151; font-size: 0.9rem;">
+            <strong>Purchase Date:</strong> Dec 3, 2025
+          </p>
+          <p style="margin: 0.3rem 0; color: #374151; font-size: 0.9rem;">
+            <strong>Last Service:</strong> Dec 15, 2024
+          </p>
+          <p style="margin: 0.3rem 0; color: #374151; font-size: 0.9rem;">
+            <strong>AI Health Score:</strong> <span style="color: #10b981; font-weight: 700;">95%</span>
+          </p>
+        </div>
+
+        <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+          <button class="btn-primary" style="font-size: 0.85rem; padding: 0.6rem 1rem;"
+            onclick="window.location.href='scheduler.html'">
+            <i class="fas fa-calendar-plus"></i> Schedule
+          </button>
+          <button class="btn-secondary" style="font-size: 0.85rem; padding: 0.6rem 1rem;"
+            onclick="alert('View history feature coming soon!')">
+            <i class="fas fa-history"></i> History
+          </button>
+        </div>
+      </div>
+
+      <!-- Washing Machine -->
+      <div class="box" style="text-align: left;">
+        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+          <div>
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🌀</div>
+            <h3 style="color: #3b82f6; font-size: 1.3rem; margin: 0;">Washing Machine</h3>
+          </div>
+          <span class="badge badge-warning">Attention</span>
+        </div>
+
+        <div style="background: rgba(59, 130, 246, 0.1); padding: 1rem; border-radius: 0.75rem; margin: 1rem 0;">
+          <p style="margin: 0.3rem 0; color: #374151; font-size: 0.9rem;">
+            <strong>Purchase Date:</strong> Aug 18, 2019
+          </p>
+          <p style="margin: 0.3rem 0; color: #374151; font-size: 0.9rem;">
+            <strong>Last Service:</strong> Oct 5, 2024
+          </p>
+          <p style="margin: 0.3rem 0; color: #374151; font-size: 0.9rem;">
+            <strong>AI Health Score:</strong> <span style="color: #f59e0b; font-weight: 700;">72%</span>
+          </p>
+          <p style="margin: 0.5rem 0 0 0; color: #ef4444; font-size: 0.85rem; font-weight: 600;">
+            ⚠️ AI suggests maintenance soon
+          </p>
+        </div>
+
+        <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+          <button class="btn-warning" style="font-size: 0.85rem; padding: 0.6rem 1rem;"
+            onclick="window.location.href='scheduler.html'">
+            <i class="fas fa-calendar-plus"></i> Schedule Now
+          </button>
+          <button class="btn-secondary" style="font-size: 0.85rem; padding: 0.6rem 1rem;"
+            onclick="alert('View history feature coming soon!')">
+            <i class="fas fa-history"></i> History
+          </button>
+        </div>
+      </div>
+
+      <!-- Air Conditioner -->
+      <div class="box" style="text-align: left;">
+        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+          <div>
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">❄️</div>
+            <h3 style="color: #10b981; font-size: 1.3rem; margin: 0;">Air Conditioner</h3>
+          </div>
+          <span class="badge badge-info">Scheduled</span>
+        </div>
+
+        <div style="background: rgba(16, 185, 129, 0.1); padding: 1rem; border-radius: 0.75rem; margin: 1rem 0;">
+          <p style="margin: 0.3rem 0; color: #374151; font-size: 0.9rem;">
+            <strong>Purchase Date:</strong> Nov 26, 2023
+          </p>
+          <p style="margin: 0.3rem 0; color: #374151; font-size: 0.9rem;">
+            <strong>Last Service:</strong> Nov 10, 2024
+          </p>
+          <p style="margin: 0.3rem 0; color: #374151; font-size: 0.9rem;">
+            <strong>AI Health Score:</strong> <span style="color: #10b981; font-weight: 700;">88%</span>
+          </p>
+          <p style="margin: 0.5rem 0 0 0; color: #3b82f6; font-size: 0.85rem; font-weight: 600;">
+            📅 Next service: Dec 28, 2024
+          </p>
+        </div>
+
+        <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+          <button class="btn-success" style="font-size: 0.85rem; padding: 0.6rem 1rem;"
+            onclick="alert('Reschedule feature coming soon!')">
+            <i class="fas fa-edit"></i> Reschedule
+          </button>
+          <button class="btn-secondary" style="font-size: 0.85rem; padding: 0.6rem 1rem;"
+            onclick="alert('View history feature coming soon!')">
+            <i class="fas fa-history"></i> History
+          </button>
+        </div>
+      </div>
+
+      <!-- Add New Appliance Card -->
+      <div class="box"
+        style="text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 300px; cursor: pointer; border: 2px dashed rgba(139, 92, 246, 0.3);"
+        onclick="addNewAppliance()">
+        <div style="font-size: 4rem; margin-bottom: 1rem; opacity: 0.5;">➕</div>
+        <h3 style="color: #8b5cf6; font-size: 1.3rem; margin: 0;">Add New Appliance</h3>
+        <p style="color: #6b7280; margin-top: 0.5rem; font-size: 0.9rem;">
+          Click to register a new appliance
+        </p>
+      </div>
+    </div>
+
+    <!-- Filter Section -->
+    <div style="text-align: center; margin-top: 3rem;">
+      <h3 style="color: white; font-size: 1.5rem; margin-bottom: 1.5rem;">
+        <i class="fas fa-filter"></i> Filter Appliances
+      </h3>
+      <button class="add-btn" onclick="alert('Filter: All appliances')">
+        <i class="fas fa-list"></i> All
+      </button>
+      <button class="add-btn" onclick="alert('Filter: Healthy appliances')">
+        <i class="fas fa-check-circle"></i> Healthy
+      </button>
+      <button class="add-btn" onclick="alert('Filter: Needs attention')">
+        <i class="fas fa-exclamation-triangle"></i> Needs Attention
+      </button>
+      <button class="add-btn" onclick="alert('Filter: Scheduled')">
+        <i class="fas fa-calendar-check"></i> Scheduled
+      </button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

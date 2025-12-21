@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Homeowner Dashboard | AI Home Maintenance</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <div class="navbar">
+    <a href="dashboard.html" class="active">
+      <i class="fas fa-home"></i> Dashboard
+    </a>
+    <a href="appliances.html">
+      <i class="fas fa-tv"></i> Appliances
+    </a>
+    <a href="scheduler.html">
+      <i class="fas fa-calendar-alt"></i> Scheduler
+    </a>
+    <a href="#" onclick="showNotifications()">
+      <i class="fas fa-bell"></i> Notifications
+    </a>
+    <a href="index.html" style="background: rgba(239, 68, 68, 0.2); color: white;">
+      <i class="fas fa-sign-out-alt"></i> Logout
+    </a>
+  </div>
+
+  <!-- Page Title -->
+  <h2 class="page-title">
+    <i class="fas fa-chart-line"></i> Homeowner Dashboard
+  </h2>
+
+  <!-- Welcome Message -->
+  <div style="text-align: center; margin: 1rem 0;">
+    <p style="color: white; font-size: 1.1rem; font-weight: 500;">
+      Welcome back! Here's your home maintenance overview
+    </p>
+  </div>
+
+  <!-- Stats Grid -->
+  <div class="dashboard">
+    <div class="grid">
+      <!-- Pending Tasks -->
+      <div class="box">
+        <div style="font-size: 3rem; margin-bottom: 1rem;">📋</div>
+        <div class="stats-number">5</div>
+        <div class="stats-label">Pending Tasks</div>
+        <div style="margin-top: 1rem;">
+          <span class="badge badge-warning">2 Urgent</span>
+        </div>
+      </div>
+
+      <!-- AI Predictions -->
+      <div class="box">
+        <div style="font-size: 3rem; margin-bottom: 1rem;">🤖</div>
+        <div class="stats-number">3</div>
+        <div class="stats-label">AI Predictions</div>
+        <div style="margin-top: 1rem;">
+          <span class="badge badge-info">New</span>
+        </div>
+      </div>
+
+      <!-- Upcoming Schedule -->
+      <div class="box">
+        <div style="font-size: 3rem; margin-bottom: 1rem;">📅</div>
+        <div class="stats-number">8</div>
+        <div class="stats-label">Upcoming Schedules</div>
+        <div style="margin-top: 1rem;">
+          <span class="badge badge-success">This Month</span>
+        </div>
+      </div>
+
+      <!-- Seasonal Reminders -->
+      <div class="box">
+        <div style="font-size: 3rem; margin-bottom: 1rem;">🌡️</div>
+        <div class="stats-number">4</div>
+        <div class="stats-label">Seasonal Reminders</div>
+        <div style="margin-top: 1rem;">
+          <span class="badge badge-info">Winter</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Activity -->
+    <div style="margin-top: 3rem;">
+      <h3 style="color: white; font-size: 1.5rem; margin-bottom: 1.5rem; text-align: center;">
+        <i class="fas fa-history"></i> Recent Activity
+      </h3>
+      <div class="grid">
+        <div class="box" style="text-align: left;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+            <strong style="color: #8b5cf6;">🔧 Refrigerator</strong>
+            <span class="badge badge-success">Completed</span>
+          </div>
+          <p style="color: #6b7280; font-size: 0.9rem; margin: 0.5rem 0;">
+            Last maintenance: Dec 15, 2024
+          </p>
+          <p style="color: #374151; font-size: 0.85rem; margin: 0;">
+            Next scheduled: Mar 15, 2025
+          </p>
+        </div>
+
+        <div class="box" style="text-align: left;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+            <strong style="color: #3b82f6;">🌀 Washing Machine</strong>
+            <span class="badge badge-warning">Pending</span>
+          </div>
+          <p style="color: #6b7280; font-size: 0.9rem; margin: 0.5rem 0;">
+            AI Prediction: Maintenance needed
+          </p>
+          <p style="color: #374151; font-size: 0.85rem; margin: 0;">
+            Confidence: 87%
+          </p>
+        </div>
+
+        <div class="box" style="text-align: left;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+            <strong style="color: #10b981;">❄️ Air Conditioner</strong>
+            <span class="badge badge-info">Scheduled</span>
+          </div>
+          <p style="color: #6b7280; font-size: 0.9rem; margin: 0.5rem 0;">
+            Scheduled for: Dec 28, 2024
+          </p>
+          <p style="color: #374151; font-size: 0.85rem; margin: 0;">
+            Technician: John Doe
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div style="text-align: center; margin-top: 3rem;">
+      <h3 style="color: white; font-size: 1.5rem; margin-bottom: 1.5rem;">
+        <i class="fas fa-bolt"></i> Quick Actions
+      </h3>
+      <button class="add-btn" onclick="window.location.href='appliances.html'">
+        <i class="fas fa-plus-circle"></i> Add Appliance
+      </button>
+      <button class="add-btn" onclick="window.location.href='scheduler.html'">
+        <i class="fas fa-calendar-plus"></i> Schedule Maintenance
+      </button>
+      <button class="add-btn" onclick="alert('AI Analysis feature coming soon!')">
+        <i class="fas fa-brain"></i> Run AI Analysis
+      </button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

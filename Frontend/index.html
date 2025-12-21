@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Predictive Home Maintenance | Smart Home Care</title>
+  <meta name="description" content="AI-powered home maintenance scheduler that predicts and schedules appliance maintenance before issues occur.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Hero Section -->
+  <div class="center-wrapper">
+    <div class="card card-lg">
+      <h2 class="login-title">
+        <i class="fas fa-robot"></i> AI Predictive Home Maintenance
+      </h2>
+      <p style="text-align: center; color: #6b7280; margin-bottom: 2rem; position: relative; z-index: 1;">
+        Smart scheduling powered by artificial intelligence
+      </p>
+
+      <!-- Login Form -->
+      <form id="loginForm" onsubmit="event.preventDefault(); login();">
+        <div style="position: relative; z-index: 1;">
+          <input 
+            type="email" 
+            id="email"
+            placeholder="📧 Email Address" 
+            required
+            autocomplete="email"
+          >
+          
+          <input 
+            type="password" 
+            id="password"
+            placeholder="🔒 Password" 
+            required
+            autocomplete="current-password"
+          >
+
+          <select id="role" required>
+            <option value="">👤 Select Your Role</option>
+            <option value="Homeowner">🏠 Homeowner</option>
+            <option value="Technician">🔧 Technician</option>
+            <option value="Admin">⚙️ Admin</option>
+          </select>
+
+          <button type="submit" class="btn-primary">
+            Login <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+      </form>
+
+      <!-- Links -->
+      <div class="login-links">
+        <a href="#" onclick="alert('Registration feature coming soon!')">
+          <i class="fas fa-user-plus"></i> Register
+        </a>
+        <a href="#" onclick="alert('Password reset feature coming soon!')">
+          <i class="fas fa-key"></i> Forgot Password?
+        </a>
+      </div>
+
+      <!-- Features Preview -->
+      <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid rgba(139, 92, 246, 0.2); position: relative; z-index: 1;">
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; text-align: center;">
+          <div>
+            <div style="font-size: 2rem; margin-bottom: 0.5rem;">🤖</div>
+            <div style="font-size: 0.85rem; color: #6b7280; font-weight: 500;">AI Predictions</div>
+          </div>
+          <div>
+            <div style="font-size: 2rem; margin-bottom: 0.5rem;">📅</div>
+            <div style="font-size: 0.85rem; color: #6b7280; font-weight: 500;">Smart Scheduling</div>
+          </div>
+          <div>
+            <div style="font-size: 2rem; margin-bottom: 0.5rem;">🔔</div>
+            <div style="font-size: 0.85rem; color: #6b7280; font-weight: 500;">Reminders</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div style="text-align: center; padding: 2rem; color: white; font-size: 0.9rem;">
+    <p style="margin: 0;">© 2024 AI Predictive Home Maintenance. All rights reserved.</p>
+    <p style="margin: 0.5rem 0 0 0; opacity: 0.8;">Powered by Advanced Machine Learning</p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
